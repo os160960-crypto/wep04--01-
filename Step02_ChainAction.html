@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Step02_ChainAction.html</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+</head>
+<body>
+    <div>div1</div>
+    <div>div2</div>
+    <div>div3</div>
+    <div>div4</div>
+    <div id="one">div5</div>
+    <input type="text" id="two" />
+    <script>
+        // chain형태 동작가능
+        $('div').text('Hello').css('color','blue');
+
+        //순서가 중요
+        //$('div').first().text('First!');
+        $('div').text('First!').first();
+
+        // 같은 메서드이지만 기능이 반대인 이유
+        $('#one').text('SBS'); // text 값 넣어주기
+        console.log($('#one').text()); // text 값 읽어주기
+
+        $('#two').val('안녕!');
+        console.log($('#two').val());
+
+        $('div:last').css('background-Color','#999')
+        console.log($('div:last').css('background-Color'));
+   
+    </script>
+</body>
+</html>

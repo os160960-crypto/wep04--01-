@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Step03_Event.html</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+</head>
+<body>
+    <button id="myBtn">CLICK</button>
+    <h1>친구목록</h1>
+    <ul id="friendList">
+        <li>짱구</li>
+        <li>짱아</li>
+        <li>흰둥이</li>
+        <li>철수</li>
+        <li>훈이</li>
+    </ul>
+    <script>
+        $('#myBtn').click(()=>{
+            alert('클릭');
+        })
+
+        $('#friendList li').on('click', function(){
+            console.log(this);
+            $(this).text('클릭').css('color','blue');
+        });
+
+        $('#friendList li').on('mouseover', function(){
+            $(this).text('클릭').css('backgorund-color','yellow');
+        });
+
+        $('#friendList li').on('mouseout', function(){
+            $(this).css('backgorund-color','white');
+        });
+        
+        $('#friendList li').on('dblclick', function(){
+            $(this).remove();
+        });
+    </script>
+</body>
+</html>
