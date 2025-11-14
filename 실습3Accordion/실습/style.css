@@ -44,7 +44,7 @@ body {
 
     height: 60px;
     line-height: 60px;
-    padding: 0 20px;
+    padding: 0 60px 0 20px;
     font-family: 'Merriweather', serif;
     font-size: 1.5em;
     text-align: right;
@@ -53,6 +53,15 @@ body {
     border-top: 1px solid #ddd;
 	background-image:url(images/sprite.png);
 	background-repeat:no-repeat;
+    position: relative;
+    transition: background-color 0.2s, color 0.2s;
+}
+.ninja .tt h2::after {
+    content: '-';
+    position: absolute;
+    right: 20px;
+    top: 0;
+    font-size: 1.2em;
 }
 /*
     mouse를 올리면
@@ -61,6 +70,8 @@ body {
 */
 .ninja .tt h2:hover {
 
+    cursor: pointer;
+    background-color: #fff;
 }
 /*
     open이라는 CLASS가 붙으면 
@@ -70,16 +81,31 @@ body {
 */
 .ninja .tt h2.open{
 
+    color: #2f9e44;
+    background-color: #fff;
+}
+.ninja .tt h2.open::after {
+    content: '+';
 }
 /*
     텍스트를 오른쪽에
     이미지를 왼쪽에 배치시키고
     jQuery를 사용하기 위하여 안보이게 하세요.
 */
+.tt {
+    position: relative;
+    overflow: hidden;
+    background-color: #fff;
+}
 .tt p{
 	padding:20px 20px 20px 300px;
 
+    display: none;
 }
 
 .tt img{
+    position: absolute;
+    left: 20px;
+    top: 10px;
+    display: none;
 }

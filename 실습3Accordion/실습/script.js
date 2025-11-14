@@ -13,3 +13,19 @@
 
 	6. this를 활용하면 전체 코드를 10줄미만으로 작성가능합니다. 코드를 간략하게 만들어보세요.
 */
+
+$(function () {
+	var $tt = $('.tt');
+
+	$tt.on('click', function () {
+		var $this = $(this);
+
+		$tt.find('h2').removeClass('open');
+		$tt.find('p').stop(true, true).slideUp();
+		$tt.find('img').hide();
+
+		$this.children('h2').addClass('open');
+		$this.children('p').stop(true, true).slideDown();
+		$this.children('img').show();
+	}).first().trigger('click');
+});
